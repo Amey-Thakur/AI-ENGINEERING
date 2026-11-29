@@ -77,7 +77,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Tags, because check_changelog.py compares them with CHANGELOG.md and
+      # the default shallow checkout fetches none. Without this it would find
+      # no history, skip the comparison and report a pass it never made.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Shown output matches real output
         run: python3 tools/check_output.py
@@ -96,6 +101,9 @@ jobs:
 
       - name: The curriculum still matches the lessons
         run: python3 tools/build_curriculum.py --check
+
+      - name: The changelog, the tags and the version agree
+        run: python3 tools/check_changelog.py
 
       # Last, because it is the only step that can say the steps above it
       # have stopped watching. It runs each of them twice over a copy in

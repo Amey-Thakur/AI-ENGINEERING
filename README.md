@@ -205,6 +205,7 @@ You do not have to take any of these on trust. Each one is a program in [`tools/
 | **Nothing is fetched.** | Lessons run with the network closed. A lesson that reaches for it fails on the push that introduced it. |
 | **The same answer every time.** | Each solution runs under three different string hash seeds and must print the same thing. A number that moves between runs is caught here. |
 | **Every link still points at something.** | Each path and heading linked anywhere in the course is resolved against the repository, so renaming a lesson or retitling a section cannot leave a dead link behind. |
+| **The history is not a story.** | Every released version has a section in [CHANGELOG.md](CHANGELOG.md) and every section is a tag that exists, and the version in `CITATION.cff` and `codemeta.json` is the newest of them. A release cannot be cut without a note, and a note cannot invent a version. |
 | **Every check above can fail.** | A check that has stopped watching reports the same green as one that is working. So each is run twice over a throwaway copy: once as it stands, where it must pass, and once with one named defect introduced, where it must fail. |
 
 ```bash
@@ -215,6 +216,7 @@ python tools/check_determinism.py  the same output on every run
 python tools/check_glossary.py     the glossary still points at the course
 python tools/check_links.py        every link resolves to a real path or heading
 python tools/build_curriculum.py --check   the curriculum still lists every lesson
+python tools/check_changelog.py    the changelog, the tags and the version agree
 python tools/check_guards.py       every check above fails when it should
 ```
 

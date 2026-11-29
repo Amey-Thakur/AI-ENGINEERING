@@ -21,7 +21,7 @@ Author: Amey Thakur (https://github.com/Amey-Thakur)
 ## The checks
 
 ```bash
-python tools/run_lessons.py && python tools/check_output.py && python tools/check_imports.py && python tools/check_determinism.py && python tools/check_glossary.py && python tools/check_links.py && python tools/build_curriculum.py --check && python tools/check_guards.py
+python tools/run_lessons.py && python tools/check_output.py && python tools/check_imports.py && python tools/check_determinism.py && python tools/check_glossary.py && python tools/check_links.py && python tools/build_curriculum.py --check && python tools/check_changelog.py && python tools/check_guards.py
 ```
 
 - [ ] Every lesson runs
@@ -31,6 +31,7 @@ python tools/run_lessons.py && python tools/check_output.py && python tools/chec
 - [ ] The glossary still resolves, and a new lesson has a row in it
 - [ ] Every link resolves to a real path or heading
 - [ ] The curriculum still lists every lesson, with the lesson's own title
+- [ ] The changelog, the tags and the version metadata still agree
 - [ ] Each of the checks above still fails when it should (`python tools/check_guards.py`)
 
 <br>

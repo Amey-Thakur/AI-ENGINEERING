@@ -158,6 +158,13 @@ DEFECTS = [
         "the front page links to a file that is not there",
     ),
     Defect(
+        "the changelog, the tags and the version agree",
+        ["tools/check_changelog.py"],
+        "CITATION.cff",
+        swap('version: "1.3.0"', 'version: "9.9.9"'),
+        "the citation claims a version the changelog has never heard of",
+    ),
+    Defect(
         "the curriculum matches the lessons",
         ["tools/build_curriculum.py", "--check"],
         "CURRICULUM.md",

@@ -79,10 +79,11 @@ python tools/check_determinism.py
 python tools/check_glossary.py
 python tools/check_links.py
 python tools/build_curriculum.py --check
+python tools/check_changelog.py
 python tools/check_guards.py
 ```
 
-All eight must pass. They are the same eight that run on your pull request,
+All nine must pass. They are the same nine that run on your pull request,
 so there are no surprises waiting for you.
 
 The first two are the slow ones, because they run the lessons, and together
