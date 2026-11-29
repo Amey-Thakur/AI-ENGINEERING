@@ -282,6 +282,22 @@ You can also run it from your own fork's Actions tab with [`certificate.yml`](.g
 
 ---
 
+## Where It Is Listed
+
+<div align="center">
+
+<a href="https://github.com/EbookFoundation/free-programming-books/blob/main/courses/free-courses-en.md#artificial-intelligence" title="AI Engineering in the free-programming-books course list"><img src="assets/free-programming-books.png" alt="The Artificial Intelligence section of the free-programming-books course list, with AI Engineering by Amey Thakur marked, listed among courses from Hugging Face, Intel, Microsoft, NVIDIA, Harvard, MIT and Stanford" width="760"/></a>
+
+</div>
+
+<br>
+
+The course is listed in [free-programming-books](https://github.com/EbookFoundation/free-programming-books/blob/main/courses/free-courses-en.md#artificial-intelligence) under Artificial Intelligence, [accepted on 21 November 2026](https://github.com/EbookFoundation/free-programming-books/pull/13609).
+
+That list is maintained by the [Free Ebook Foundation](https://ebookfoundation.org/) and is one of the most starred repositories on GitHub. Every entry is read by a maintainer before it is merged, which is the only reason it is worth putting here: it is not a badge anybody can award themselves.
+
+---
+
 ## Alongside the Lessons
 
 | | |
