@@ -99,7 +99,15 @@ Then work forwards. Every lesson is a directory holding the same three files:
 python tools/run_lessons.py                    every lesson
 python tools/run_lessons.py phases/03          one phase, or one lesson
 python tools/progress.py                       how far you have got
+
+# mark your own attempt: give it the lesson's path, from anywhere
+python phases/00-your-machine/01-the-terminal/check.py
 ```
+
+`check.py` is the one to remember. It marks what **you** wrote, not the worked
+solution, and it runs from anywhere: give it the path and it finds its own
+lesson. `run_lessons.py` runs `solve.py` instead, which is how the course
+checks itself rather than how you check yourself.
 
 > [!TIP]
 > Reading `solve.py` when you are stuck is not cheating. It is a considerably
@@ -197,6 +205,7 @@ You do not have to take any of these on trust. Each one is a program in [`tools/
 | **Nothing is fetched.** | Lessons run with the network closed. A lesson that reaches for it fails on the push that introduced it. |
 | **The same answer every time.** | Each solution runs under three different string hash seeds and must print the same thing. A number that moves between runs is caught here. |
 | **Every link still points at something.** | Each path and heading linked anywhere in the course is resolved against the repository, so renaming a lesson or retitling a section cannot leave a dead link behind. |
+| **Every check above can fail.** | A check that has stopped watching reports the same green as one that is working. So each is run twice over a throwaway copy: once as it stands, where it must pass, and once with one named defect introduced, where it must fail. |
 
 ```bash
 python tools/run_lessons.py        every lesson still works
@@ -206,6 +215,7 @@ python tools/check_determinism.py  the same output on every run
 python tools/check_glossary.py     the glossary still points at the course
 python tools/check_links.py        every link resolves to a real path or heading
 python tools/build_curriculum.py --check   the curriculum still lists every lesson
+python tools/check_guards.py       every check above fails when it should
 ```
 
 ---

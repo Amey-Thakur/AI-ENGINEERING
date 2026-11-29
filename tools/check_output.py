@@ -138,11 +138,26 @@ def excerpts(env: dict[str, str]) -> tuple[int, list[str]]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check shown output against real output.")
+    parser.add_argument("selector", nargs="?", help="a phase or lesson path")
     parser.add_argument("--fix", action="store_true", help="rewrite the blocks")
     arguments = parser.parse_args()
 
     env = lesson.environment()
-    pages = sorted(PHASES.glob("*/*/README.md"))
+
+    # Checking one lesson means running one lesson. Whole-course is the right
+    # default and is what the workflow does, but it runs every solution in
+    # the book, which is a long wait for somebody who has just edited one
+    # page. The selector is the same one run_lessons.py and
+    # check_determinism.py take, so `phases/02` narrows all three the same way.
+    if arguments.selector:
+        wanted = lesson.find(arguments.selector)
+        if not wanted:
+            print("No lessons matched.", file=sys.stderr)
+            return 1
+        pages = [directory / "README.md" for directory in wanted
+                 if (directory / "README.md").exists()]
+    else:
+        pages = sorted(PHASES.glob("*/*/README.md"))
     checked = 0
     stale: list[str] = []
 
@@ -186,12 +201,18 @@ def main() -> int:
         if arguments.fix and rewritten != text:
             io.open(page, "w", encoding="utf-8", newline="").write(rewritten)
 
-    quoted, wrong = excerpts(env)
+    # The excerpts are front-page figures rather than lesson pages, so a run
+    # narrowed to one lesson has nothing to say about them and says so,
+    # rather than quietly reporting a pass it did not check.
+    quoted, wrong = (0, []) if arguments.selector else excerpts(env)
 
     print()
     print(f"{checked - len(stale)} of {checked} output blocks match")
     if quoted:
         print(f"{quoted - len(wrong)} of {quoted} quoted excerpts are real output")
+    if arguments.selector:
+        print(f"narrowed to {arguments.selector!r}: the front page excerpts "
+              f"were not checked")
     return 1 if stale or wrong else 0
 
 

@@ -1,6 +1,6 @@
 <!--
 File: .github/pull_request_template.md
-Purpose: Make the five guarantees the first thing a contributor sees.
+Purpose: Make the checks the first thing a contributor sees.
 Description: The checklist is the contract from CONTRIBUTING.md, restated where
   it is about to be needed. It is short because a long template gets deleted.
 License: MIT
@@ -18,10 +18,10 @@ Author: Amey Thakur (https://github.com/Amey-Thakur)
 
 <br>
 
-## The five guarantees
+## The checks
 
 ```bash
-python tools/run_lessons.py && python tools/check_output.py && python tools/check_imports.py && python tools/check_determinism.py && python tools/check_glossary.py
+python tools/run_lessons.py && python tools/check_output.py && python tools/check_imports.py && python tools/check_determinism.py && python tools/check_glossary.py && python tools/check_links.py && python tools/build_curriculum.py --check && python tools/check_guards.py
 ```
 
 - [ ] Every lesson runs
@@ -29,6 +29,9 @@ python tools/run_lessons.py && python tools/check_output.py && python tools/chec
 - [ ] Nothing outside the Python standard library is imported
 - [ ] The same output on every run: no clock, no unseeded randomness, no set iteration order, no machine path
 - [ ] The glossary still resolves, and a new lesson has a row in it
+- [ ] Every link resolves to a real path or heading
+- [ ] The curriculum still lists every lesson, with the lesson's own title
+- [ ] Each of the checks above still fails when it should (`python tools/check_guards.py`)
 
 <br>
 

@@ -314,6 +314,6 @@ Last, set `HIDDEN` to the width instead of four times it. If nothing moves, the 
 
 **Next:** nothing. This is the last lesson of the last phase.
 
-You began at [phase 1](../../01-teach-it-to-tell-two-things-apart/) with a model that told two things apart by counting words, and you have just written a transformer block and proved its gradients by hand, on a laptop, with nothing installed. The [glossary](../../../GLOSSARY.md) holds every term the course used and the lesson that measured it, and the [course README](../../../README.md) has the five guarantees every lesson is held to.
+You began at [phase 1](../../01-teach-it-to-tell-two-things-apart/) with a model that told two things apart by counting words, and you have just written a transformer block and proved its gradients by hand, on a laptop, with nothing installed. The [glossary](../../../GLOSSARY.md) holds every term the course used and the lesson that measured it, and the [course README](../../../README.md) has the guarantees every lesson is held to.
 
 What to do with it is what the course has done fifty times: pick something you believe about a model, work out which measurement would embarrass you if you were wrong, and run that one.

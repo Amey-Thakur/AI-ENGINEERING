@@ -96,3 +96,9 @@ jobs:
 
       - name: The curriculum still matches the lessons
         run: python3 tools/build_curriculum.py --check
+
+      # Last, because it is the only step that can say the steps above it
+      # have stopped watching. It runs each of them twice over a copy in
+      # the runner's temporary directory, once sound and once broken.
+      - name: Every check above fails when it should
+        run: python3 tools/check_guards.py

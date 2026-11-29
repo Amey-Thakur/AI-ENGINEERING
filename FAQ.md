@@ -97,7 +97,16 @@ You will not learn Python *from* this course, though, and it is not trying to. I
 
 ## What if I get stuck on a lesson?
 
-Every lesson has a `check.py` that says what is wrong in one line and what to do about it, rather than printing a diff. And every lesson has `solve.py`, the worked solution, written to be read.
+Every lesson has a `check.py` that says what is wrong in one line and what to do about it, rather than printing a diff. Run it on your own attempt from wherever you are:
+
+```bash
+python phases/01-teach-it-to-tell-two-things-apart/01-words-into-numbers/check.py
+```
+
+It answers `PASS` with what it verified, or `FAIL` with the one thing that is
+wrong and the one thing to do about it. No diff, no stack trace.
+
+It marks what you wrote. `run_lessons.py` runs the worked solution instead, so a lesson that passes there tells you the course works, not that you do. And every lesson has `solve.py`, that worked solution, written to be read.
 
 Reading `solve.py` when stuck is not cheating. It is a considerably better use of an evening than an hour of guessing, and the lesson's README explains what the solution does and why.
 
@@ -132,12 +141,14 @@ If you do, [open an issue](https://github.com/Amey-Thakur/AI-ENGINEERING/issues)
 Because it is checked rather than promised, and you can run the checks yourself:
 
 ```bash
-python tools/run_lessons.py && python tools/check_output.py && python tools/check_imports.py && python tools/check_determinism.py
+python tools/run_lessons.py && python tools/check_output.py && python tools/check_imports.py && python tools/check_determinism.py && python tools/check_glossary.py && python tools/check_links.py && python tools/build_curriculum.py --check && python tools/check_guards.py
 ```
 
-Every solution and check runs on Linux, macOS and Windows on every change and again nightly. Every number printed in a lesson is compared against what the code actually prints, so no figure in the material is typed by hand. Nothing outside the standard library is imported anywhere. Every solution is run under three different string hash seeds and must print the same thing.
+Every solution and check runs on Linux, macOS and Windows on every change and again nightly. Every number printed in a lesson is compared against what the code actually prints, so no figure in the material is typed by hand. Nothing outside the standard library is imported anywhere. Every solution is run under three different string hash seeds and must print the same thing. Every link is resolved against the repository, and the curriculum is rebuilt from the lessons and compared with the one in the file.
 
-The five guarantees are five programs in [`tools/`](tools/), not four paragraphs in a contributing guide.
+The guarantees are programs in [`tools/`](tools/), not paragraphs in a contributing guide.
+
+One of those programs is different in kind, and it is the one worth knowing about. A check that has quietly stopped watching reports exactly the same green as a check that is working, so [`check_guards.py`](tools/check_guards.py) runs each of the others twice over a throwaway copy of the repository: once as it stands, where it must pass, and once with one named defect introduced, where it must fail. A check that passes both times is reported as broken even though nothing else in the repository is.
 
 <br>
 
@@ -151,7 +162,7 @@ Several lessons exist because a claim was checked and turned out to be false. [P
 
 ## Can I contribute?
 
-Yes. [CONTRIBUTING.md](.github/CONTRIBUTING.md) has the full contract, and it is short: a lesson is accepted when it teaches one thing, its solution runs, its check explains itself on failure, and all five guarantees hold.
+Yes. [CONTRIBUTING.md](.github/CONTRIBUTING.md) has the full contract, and it is short: a lesson is accepted when it teaches one thing, its solution runs, its check explains itself on failure, and every guarantee holds.
 
 The most useful contribution is not a new lesson. It is a measurement that contradicts one that is already in here.
 
