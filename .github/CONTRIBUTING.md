@@ -85,9 +85,12 @@ python tools/check_guards.py
 All eight must pass. They are the same eight that run on your pull request,
 so there are no surprises waiting for you.
 
-The first two are the slow ones, because they run the lessons. Both take a
-selector while you are working, so `python tools/check_output.py phases/02`
-checks the phase you are editing rather than the whole book.
+The first two are the slow ones, because they run the lessons, and together
+they are tens of minutes rather than seconds. Both take a selector, and so
+does `check_determinism.py`, so `python tools/check_output.py phases/02`
+checks the phase you are editing rather than the whole book. Use the selector
+while you work and the full list once, before you open the pull request. The
+other five finish in a couple of seconds each and are worth running often.
 
 The last one is different in kind: it does not check the course, it checks
 the others, by breaking something in a throwaway copy and requiring
