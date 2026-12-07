@@ -304,9 +304,22 @@ You can also run it from your own fork's Actions tab with [`certificate.yml`](.g
 
 <br>
 
-The course is listed in [free-programming-books](https://github.com/EbookFoundation/free-programming-books/blob/main/courses/free-courses-en.md#artificial-intelligence) under Artificial Intelligence, [accepted on 21 November 2026](https://github.com/EbookFoundation/free-programming-books/pull/13609).
+<div align="center">
 
-That list is maintained by the [Free Ebook Foundation](https://ebookfoundation.org/) and is one of the most starred repositories on GitHub. Every entry is read by a maintainer before it is merged, which is the only reason it is worth putting here: it is not a badge anybody can award themselves.
+<a href="https://github.com/josephmisiti/awesome-machine-learning/blob/master/courses.md" title="AI Engineering in the awesome-machine-learning course list"><img src="assets/awesome-machine-learning.png" alt="The courses file of awesome-machine-learning, with the AI Engineering entry marked, listed among courses from MIT, Imperial College London, DeepLearning.ai and IIT Bombay" width="760"/></a>
+
+</div>
+
+<br>
+
+| Where | Section | Accepted |
+|:------|:--------|:---------|
+| [free-programming-books](https://github.com/EbookFoundation/free-programming-books/blob/main/courses/free-courses-en.md#artificial-intelligence) | Artificial Intelligence | [21 November 2026](https://github.com/EbookFoundation/free-programming-books/pull/13609) |
+| [awesome-machine-learning](https://github.com/josephmisiti/awesome-machine-learning/blob/master/courses.md) | Machine-Learning / Data Mining | [30 November 2026](https://github.com/josephmisiti/awesome-machine-learning/pull/1478) |
+
+Both lists are among the most starred repositories on GitHub, and both are read by a maintainer before anything is merged. That is the only reason either is worth recording here: neither is a badge anybody can award themselves.
+
+What the listings say is that somebody outside this repository read the entry and judged it a free course. They do not say the course is good, that anybody completed it, or that it earned a place beside the entries around it. The [record of completion](https://amey-thakur.github.io/AI-ENGINEERING/verify/) remains the only claim this repository makes about a reader, and it still attests to nothing beyond fifty lessons passing at a named commit.
 
 ---
 
