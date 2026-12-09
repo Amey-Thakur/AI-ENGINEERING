@@ -105,6 +105,20 @@ def append(line: str):
     return wound
 
 
+def reversion(text: str) -> str:
+    """Put a version in CITATION.cff that the changelog has never heard of.
+
+    An earlier version of this defect named the release it was written
+    against, so the first bump after it removed the anchor and the whole
+    meta-guard refused to run. A test that breaks on every release is a test
+    somebody deletes. This one reads whatever version is there.
+    """
+    found = re.search(r'(?m)^version:\s*"([\d.]+)"\s*$', text)
+    if not found:
+        raise SystemExit("check_guards: CITATION.cff has no version line")
+    return text[:found.start(1)] + "9.9.9" + text[found.end(1):]
+
+
 def swap(before: str, after: str):
     def wound(text: str) -> str:
         if before not in text:
@@ -161,7 +175,7 @@ DEFECTS = [
         "the changelog, the tags and the version agree",
         ["tools/check_changelog.py"],
         "CITATION.cff",
-        swap('version: "1.3.0"', 'version: "9.9.9"'),
+        reversion,
         "the citation claims a version the changelog has never heard of",
     ),
     Defect(

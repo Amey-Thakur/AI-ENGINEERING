@@ -4,8 +4,8 @@
   "name": "AI Engineering",
   "description": "A practical course in AI engineering that takes a reader with nothing installed through to building and measuring a working system. Every lesson runs on the Python standard library alone, with no account, no API key, no GPU, no paid service and no network access, and every lesson is executed on Linux, macOS and Windows on each change so that the material cannot silently stop working.",
   "identifier": "AI-ENGINEERING",
-  "version": "1.3.0",
-  "softwareVersion": "1.3.0",
+  "version": "1.3.1",
+  "softwareVersion": "1.3.1",
   "license": "https://spdx.org/licenses/MIT",
   "programmingLanguage": [
     "Python"
@@ -39,10 +39,10 @@
   },
   "dateCreated": "2026-09-26",
   "datePublished": "2026-11-12",
-  "dateModified": "2026-11-29",
+  "dateModified": "2026-12-08",
   "codeRepository": "https://github.com/Amey-Thakur/AI-ENGINEERING",
   "url": "https://amey-thakur.github.io/AI-ENGINEERING/",
-  "downloadUrl": "https://github.com/Amey-Thakur/AI-ENGINEERING/releases/tag/v1.3.0",
+  "downloadUrl": "https://github.com/Amey-Thakur/AI-ENGINEERING/releases/tag/v1.3.1",
   "issueTracker": "https://github.com/Amey-Thakur/AI-ENGINEERING/issues",
   "readme": "https://github.com/Amey-Thakur/AI-ENGINEERING/blob/main/README.md",
   "releaseNotes": "The course is complete: fifty lessons across ten phases, from a terminal to a transformer block, every number reproduced by the code beside it.",
