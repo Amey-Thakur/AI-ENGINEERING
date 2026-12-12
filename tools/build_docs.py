@@ -563,6 +563,10 @@ ASSETS = lesson.ROOT / "assets"
 
 #: Anything linked that is not published becomes a link to GitHub.
 LINK = re.compile(r"\]\((?!https?:|#|mailto:)([^)#]+)(#[^)]*)?\)")
+#: A fenced code block, captured whole so rewrite() can step over it.
+#: MULTILINE only, so `.` stops at the newline and the info string cannot
+#: swallow the body; the body itself spans lines through [\s\S].
+FENCED = re.compile(r"(?m)(^```.*$[\s\S]*?^```)")
 
 #: The README centres its header and footer in a div. Python-Markdown leaves
 #: markdown inside block level HTML alone unless the element opts in, so the
@@ -1627,7 +1631,15 @@ def rewrite(text: str, source: str, where: dict[str, str]) -> str:
 
         return f"]({BLOB}/{inside}{fragment})"
 
-    return LINK.sub(fix, text)
+    # Prose only. Inside a fence, `[picked](question)` is a dict lookup
+    # applied to an argument, not a link, and rewriting it published Python
+    # that cannot run: three lessons shipped
+    # `{"calculate": calculate, "count": count}[picked](https://github.com/...)`.
+    # Splitting on the fence keeps the two halves of the file apart. The
+    # separator is a capturing group, so odd chunks are the fences themselves
+    # and are passed through untouched.
+    return "".join(chunk if i % 2 else LINK.sub(fix, chunk)
+                   for i, chunk in enumerate(FENCED.split(text)))
 
 
 def nav(where: dict[str, str]) -> str:

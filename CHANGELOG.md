@@ -12,6 +12,46 @@ the [releases page](https://github.com/Amey-Thakur/AI-ENGINEERING/releases).
 
 <br>
 
+## v1.3.2
+
+**The site was publishing Python that cannot run.** [`build_docs.py`](tools/build_docs.py)
+repoints every relative link at wherever the published site puts the target, and
+it was doing that to the whole page, fenced code included. In three lessons a
+line of Python has exactly the shape of a markdown link:
+
+```python
+found = {"calculate": calculate, "count": count}[picked](question)
+```
+
+`[picked](question)` is a dict lookup applied to an argument, not a link. The
+builder rewrote it anyway, and the published page carried
+
+```python
+found = {"calculate": calculate, "count": count}[picked](https://github.com/Amey-Thakur/AI-ENGINEERING/blob/main/.../question)
+```
+
+The lessons were [5. Measuring an agent](phases/06-tools-and-agents/05-measuring-an-agent/),
+[3. The baseline you forgot](phases/07-measuring-whether-any-of-it-works/03-the-baseline-you-forgot/)
+and [5. The thing you ship](phases/08-shipping-cost-latency-failure-safety/05-the-thing-you-ship/).
+The lesson files themselves were always correct, which is why every lesson still
+ran and every number shown still matched the number printed. Only the pages a
+reader on the site was looking at were wrong.
+
+**Nothing here could have caught it.** `docs/` is generated at publish time and
+is not tracked, so no diff ever showed it. [`check_links.py`](tools/check_links.py)
+resolves the links inside the repository and says so in its own output, and the
+invented URLs pointed outside it. It surfaced only on a hand check of all 120
+outbound links, as three 404s, and a rewrite that happened to land on a path
+that does exist would not have 404ed at all.
+
+**So there is now a program for it.** [`check_docs_code.py`](tools/check_docs_code.py)
+puts every page the site is built from through the link rewrite and requires each
+fenced block to come back exactly as it went in: 285 blocks across 65 pages. It
+runs in CI beside the other checks, and it is registered in
+[`check_guards.py`](tools/check_guards.py), which proves it the way the others
+are proved, by letting the rewrite back into fenced code and failing the run if
+the check still passes.
+
 ## v1.3.1
 
 **A second list.** The course was accepted into [awesome-machine-learning](https://github.com/josephmisiti/awesome-machine-learning/blob/master/courses.md) on 30 November 2026, under Machine-Learning / Data Mining ([josephmisiti/awesome-machine-learning#1478](https://github.com/josephmisiti/awesome-machine-learning/pull/1478)).

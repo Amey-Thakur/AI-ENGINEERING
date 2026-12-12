@@ -105,6 +105,11 @@ jobs:
       - name: The changelog, the tags and the version agree
         run: python3 tools/check_changelog.py
 
+      # The pages are built at publish time and are not tracked, so a diff
+      # cannot show a page that disagrees with its lesson.
+      - name: The site publishes the code the lesson contains
+        run: python3 tools/check_docs_code.py
+
       # Last, because it is the only step that can say the steps above it
       # have stopped watching. It runs each of them twice over a copy in
       # the runner's temporary directory, once sound and once broken.

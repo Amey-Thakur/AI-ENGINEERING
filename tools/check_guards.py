@@ -179,6 +179,15 @@ DEFECTS = [
         "the citation claims a version the changelog has never heard of",
     ),
     Defect(
+        "the site publishes the code the lesson contains",
+        ["tools/check_docs_code.py"],
+        "tools/build_docs.py",
+        swap('    return "".join(chunk if i % 2 else LINK.sub(fix, chunk)\n'
+             '                   for i, chunk in enumerate(FENCED.split(text)))',
+             "    return LINK.sub(fix, text)"),
+        "the link rewrite is let back into fenced code",
+    ),
+    Defect(
         "the curriculum matches the lessons",
         ["tools/build_curriculum.py", "--check"],
         "CURRICULUM.md",
