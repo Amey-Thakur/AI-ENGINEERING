@@ -12,6 +12,52 @@ the [releases page](https://github.com/Amey-Thakur/AI-ENGINEERING/releases).
 
 <br>
 
+## v1.3.3
+
+**Every action this repository runs was behind, and GitHub had started saying
+so.** Each run of the checks ended with a warning:
+
+> Node.js 20 is deprecated. The following actions target Node.js 20 but are
+> being forced to run on Node.js 24.
+
+Being forced onto a newer runtime is not a failure, and nothing here was broken
+by it. It is a notice that the pinned versions are running on borrowed time,
+because the runner will not keep that bridge in place indefinitely. The pins
+are now current:
+
+| Action | Was | Now |
+| :-- | :-- | :-- |
+| `actions/checkout` | v4 | v7 |
+| `actions/setup-python` | v5 | v7 |
+| `actions/upload-artifact` | v4 | v7 |
+| `actions/upload-pages-artifact` | v3 | v5 |
+| `actions/deploy-pages` | v4 | v5 |
+| `actions/configure-pages` | v5 | v6 |
+
+**Three of those majors carry a breaking change, and each was checked against
+this repository rather than assumed harmless.**
+
+`actions/upload-pages-artifact` stopped including hidden files at v4, so a site
+that relies on a dotfile would publish without it and no step would fail. This
+one does not: the site was built here and searched, and `_site` contains no
+dotfile at all. The site is assembled by MkDocs and needs no `.nojekyll`,
+because an artefact deployment is served as static files and never runs Jekyll.
+
+`actions/setup-python` removed its `pip-install` input at v7. All three uses
+here pass only `python-version`.
+
+`actions/checkout` began refusing to check out a fork's pull request under
+`pull_request_target` and `workflow_run` at v7. No workflow here uses either
+trigger.
+
+**One pin is deliberately not the newest tag of its own series.**
+`actions/deploy-pages@v5.0.0` was published pointing at the v3 implementation,
+which answers `Found 0 artifact(s)` and fails every deployment. That is fixed
+upstream: the moving `v5` tag now resolves to v5.0.1, which was confirmed by
+comparing the commit each tag points at before this was pinned.
+
+<br>
+
 ## v1.3.2
 
 **The site was publishing Python that cannot run.** [`build_docs.py`](tools/build_docs.py)

@@ -42,7 +42,7 @@ jobs:
             python: python
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # No action sets up Python here on purpose. The runner's own Python is
       # used, which is also a test: the course has to work on whatever version
@@ -63,9 +63,9 @@ jobs:
     # such as a multi line expression inside an f-string, fails here rather
     # than on the machine of somebody who has not upgraded.
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.10"
 
@@ -80,7 +80,7 @@ jobs:
       # Tags, because check_changelog.py compares them with CHANGELOG.md and
       # the default shallow checkout fetches none. Without this it would find
       # no history, skip the comparison and report a pass it never made.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
