@@ -108,6 +108,10 @@ wrong and the one thing to do about it. No diff, no stack trace.
 
 It marks what you wrote. `run_lessons.py` runs the worked solution instead, so a lesson that passes there tells you the course works, not that you do. And every lesson has `solve.py`, that worked solution, written to be read.
 
+If what stopped you is the machine rather than the idea, a check that passed
+before you wrote anything or a message you cannot place, that is in
+[when something goes wrong](TROUBLESHOOTING.md).
+
 Reading `solve.py` when stuck is not cheating. It is a considerably better use of an evening than an hour of guessing, and the lesson's README explains what the solution does and why.
 
 <br>

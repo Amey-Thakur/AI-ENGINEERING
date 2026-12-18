@@ -79,6 +79,12 @@ python tools/run_lessons.py phases/00-your-machine/01-the-terminal
 
 If that last line fails because you do not have Python, or because you have never opened a terminal, that is expected, and it is exactly what [lesson 1](phases/00-your-machine/01-the-terminal/) is for.
 
+On Windows, if that line answers `Python was not found` and offers you the
+Microsoft Store, you may well have Python already: `python` is a Windows
+shortcut that sits in front of it. Type `py` instead of `python`, here and
+everywhere else in the course. That one and the rest are in [when something
+goes wrong](TROUBLESHOOTING.md).
+
 Or borrow a machine that already has one. **[Open it in a codespace](https://codespaces.new/Amey-Thakur/AI-ENGINEERING)** and the first lesson runs in a browser tab, on anything, in about a minute. The container supplies the interpreter and nothing else: every lesson still imports only the standard library, and [`check_imports.py`](tools/check_imports.py) proves it on every change.
 
 > [!TIP]
@@ -331,6 +337,7 @@ What the listings say is that somebody outside this repository read the entry an
 | [**Verify a record**](VERIFY.md) | How to check a record of completion, and what each check establishes. Three ways, all offline, and a plain statement of what the credential cannot prove. |
 | [**Glossary**](GLOSSARY.md) | The course teaches ideas before their names, and in places never uses the standard name at all. This maps what a lesson calls something onto what the field calls it, with a link to the lesson where you built it. |
 | [**Questions**](FAQ.md) | Why there is no PyTorch, where transformers are, whether this is enough to get a job, and why the course keeps reporting that its own lessons were wrong. |
+| [**When something goes wrong**](TROUBLESHOOTING.md) | Keyed by what is on the screen: the Windows shortcut that swallows `python`, a check that passes before you have written anything, and a last digit that differs between operating systems. |
 | [**Contributing**](.github/CONTRIBUTING.md) | The contract a lesson has to meet. |
 | [**Security**](.github/SECURITY.md) | What the attack surface of a hundred offline files actually is. |
 | [**Code of conduct**](.github/CODE_OF_CONDUCT.md) | Short. The part that matters is that a reader who is lost has found a defect. |

@@ -56,6 +56,7 @@ TOP = {
     "VERIFY.md": "verify.md",
     "GLOSSARY.md": "glossary.md",
     "FAQ.md": "faq.md",
+    "TROUBLESHOOTING.md": "troubleshooting.md",
     ".github/CONTRIBUTING.md": "contributing.md",
     ".github/SECURITY.md": "security.md",
     ".github/CODE_OF_CONDUCT.md": "code-of-conduct.md",
@@ -78,6 +79,10 @@ WRITTEN_DESCRIPTIONS = {
     "faq.md": "What this course is, what it leaves out, how long it takes, "
               "and why it installs nothing. Fifty lessons, ten phases, the "
               "Python standard library and no network.",
+    "troubleshooting.md": "The failures a learner actually meets, keyed by "
+                          "what is on the screen: the Windows Store shortcut, "
+                          "a check that passes too early, and a last digit "
+                          "that differs between operating systems.",
     "verify.md": "How to check a record of completion from this course, "
                  "and what each check establishes. Three ways, none of them "
                  "asking anybody's permission, all of them offline.",
@@ -1674,6 +1679,7 @@ def nav(where: dict[str, str]) -> str:
         "  - Reference:",
         "      - Glossary: glossary.md",
         "      - Questions: faq.md",
+        "      - When something goes wrong: troubleshooting.md",
         "  - Taking part:",
         "      - Contributing: contributing.md",
         "      - Security: security.md",

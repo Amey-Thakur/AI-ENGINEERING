@@ -24,6 +24,13 @@ python hello.py
 
 Reads as *Python, read hello.py and do it.*
 
+> [!NOTE]
+> **Windows.** If that answers `Python was not found` and offers you the
+> Microsoft Store, you very likely have Python already: `python` is a shortcut
+> Windows puts in front of it. Type `py hello.py` instead, here and everywhere
+> else in the course. That one and the rest are in [when something goes
+> wrong](../../../TROUBLESHOOTING.md).
+
 <br>
 
 ## Write one

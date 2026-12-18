@@ -12,6 +12,61 @@ the [releases page](https://github.com/Amey-Thakur/AI-ENGINEERING/releases).
 
 <br>
 
+## v1.3.4
+
+**A learner on Windows can have Python installed, type the first command in
+the README, and be told they do not have Python.** Windows ships shortcuts
+named `python` and `python3` that open the Microsoft Store, and they sit ahead
+of a real interpreter on the path. The whole output is one line:
+
+```text
+Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.
+```
+
+No check in this repository could ever have caught that. The Windows runner
+image already carries a real interpreter ahead of the shortcut on the path, so
+the job never meets it, so the course goes on passing on all three operating
+systems while a reader on the most common desktop in the world is stopped at
+the third line of the front page. It is a failure of documentation, and the
+fix is documentation.
+
+[`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) is new, and is keyed by what is on
+the screen rather than by topic, because somebody stuck does not yet know
+which topic they are in. Every message it quotes was produced by running the
+thing that produces it. It covers the shortcut above, a check that reports
+`PASS` before you have written anything, how to start a lesson again, and what
+a `FAIL` naming an unfamiliar file is telling you. The README links it from
+**Start Here**, where a Windows reader meets the problem, and the FAQ links it
+from the answer about being stuck.
+
+**It also writes down, for the first time, what is proved on which operating
+system.** The claim the course has always made is that every lesson runs and
+every check passes on Linux, macOS and Windows, and that is enforced on every
+push to `main`, on every pull request, and nightly. The narrower claim it had
+never stated is that the output blocks printed in the lesson pages are
+compared against real output on Linux alone, and that a figure quoted inside a
+sentence is not compared by a program at all. `math.sqrt` is correctly rounded
+by IEEE-754 and cannot differ between machines, but `math.exp`, `math.log`,
+`math.lgamma` and `math.sin` are handed to the platform's C library, which may
+round the last bit differently, so a printed value can end in a different
+final digit on macOS or Windows. That is not a failure: where a check compares
+a number you produced against the lesson's it allows a margin, `1e-4` at the
+tightest and more often `1e-3` or `0.02`, which is some twelve orders of
+magnitude wider than the last bit of a double. The three tighter margins in
+the course compare a calculation against itself, or against a constant the
+lesson gave you, and so cannot differ between machines.
+
+**One honest exception is now recorded.** Every file the course writes lands
+inside the lesson's own `.work` folder, the practice git repository and the
+virtual environment in phase 0 included, so deleting that folder resets a
+lesson completely. The exception is that lesson 5 asks you to set a git
+identity with `git config --global`, which writes to your own git settings.
+That is deliberate and correct for somebody new to git, and
+`TROUBLESHOOTING.md` now flags it for the reader who already has an identity
+and should skip the step rather than overwrite it.
+
+<br>
+
 ## v1.3.3
 
 **Every action this repository runs was behind, and GitHub had started saying
